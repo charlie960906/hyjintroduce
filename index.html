@@ -27,8 +27,8 @@ h2::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;bac
 .slide.on h2::after{transform:scaleX(1)}
 .sub{font-size:clamp(18px,2vw,28px);color:var(--muted);margin-top:3vh;line-height:1.5}
 .lines{list-style:none}
-.lines li{font-size:clamp(22px,3vw,40px);line-height:1.3;padding:1.6vh 0;display:flex;gap:2.5vw;align-items:baseline;overflow-wrap:anywhere}
-.lines .k{flex:0 1 clamp(120px,16vw,230px);font-size:clamp(14px,1.4vw,20px);color:var(--blue);font-weight:600}
+.lines li{font-size:clamp(22px,3vw,40px);line-height:1.3;padding:1.6vh 0;display:flex;gap:5px;align-items:baseline;overflow-wrap:anywhere}
+.lines .k{flex:0 0 90px;font-size:clamp(14px,1.4vw,20px);color:var(--blue);font-weight:600}
 .red{color:var(--red)}
 .big{font-size:clamp(40px,6.5vw,96px);font-weight:700;letter-spacing:-.02em;line-height:1.1}
 .agenda{list-style:none;counter-reset:a}
@@ -49,6 +49,7 @@ h2::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;bac
 .slide.on .plan::before{transform:scaleY(1)}
 /* race track */
 .split .lines{max-width:44vw}
+.split h2{max-width:55%}
 .split .video-wrap{position:absolute;right:5vw;top:50%;width:min(600px,30vw,44vh);aspect-ratio:600/962;transform:translateY(-50%)}
 .track{position:absolute;right:5vw;bottom:14vh;width:34vw;max-width:520px;height:auto;overflow:visible}
 .track .line{fill:none;stroke:var(--blue);stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.2s ease .4s}
@@ -59,26 +60,41 @@ h2::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;bac
 .video-slide h2{margin-bottom:3vh}
 .video-wrap{width:min(100%,960px);aspect-ratio:16/9;background:#111;border:1px solid #333;display:flex;align-items:center;justify-content:center}
 .video-wrap video{display:block;width:100%;height:100%;object-fit:contain}
-.family-slide>*:not(.family-photo){max-width:56%}
-.family-photo{position:absolute;right:8vw;top:50%;width:min(30vw,360px);max-height:62vh;aspect-ratio:1/1;transform:translateY(-50%);object-fit:cover;border:2px solid #333;border-radius:4px}
+.family-slide>*:not(.family-gallery){max-width:52%}
+.family-gallery{position:absolute;right:7vw;top:50%;width:min(36vw,460px);transform:translateY(-50%);display:grid;grid-template-columns:repeat(2,1fr);gap:1vw}
+.family-gallery img:first-child{grid-column:1 / -1;justify-self:center;width:50%}
+.family-gallery img,.activity-photos img{width:100%;aspect-ratio:1/1;object-fit:cover;border:2px solid #333;border-radius:4px}
+.activities-slide>*:not(.activity-photos){max-width:52%}
+.activity-photos{position:absolute;right:7vw;top:50%;width:min(39vw,500px);transform:translateY(-50%);display:grid;grid-template-columns:repeat(2,1fr);gap:1vw}
+.specialty-slide>*:not(.specialty-photo){max-width:55%}
+.specialty-slide h2{max-width:55%}
+.specialty-slide .lines li{line-height:1.15}
+.specialty-slide a{color:var(--paper)}
+.specialty-photo{position:absolute;right:7vw;top:50%;width:min(34vw,420px);max-height:58vh;transform:translateY(-50%);object-fit:contain;border:2px solid #333;border-radius:4px;background:#111}
 @media (max-width:700px){
   .slide{height:100vh;min-height:100vh;padding:7vh 7vw}
   h1{font-size:clamp(40px,12vw,72px)}
   h2{font-size:clamp(28px,7vw,42px);padding-bottom:1.5vh;margin-bottom:2.5vh}
-  .lines li{font-size:clamp(18px,5.5vw,28px);gap:4vw;align-items:flex-start}
-  .lines .k{flex:0 0 clamp(84px,24vw,140px)}
+  .lines li{font-size:clamp(18px,5.5vw,28px);gap:5px;align-items:flex-start}
+  .lines .k{flex:0 0 84px}
   .agenda li{font-size:clamp(16px,4.5vw,24px);line-height:1.15;padding:.5vh 0;gap:4vw}
   .sub{font-size:clamp(16px,4.5vw,22px)}
-  .split .lines{max-width:100%}
-  .split .lines li{font-size:clamp(16px,4vw,20px);line-height:1.15;padding:.6vh 0}
+  .split h2{max-width:58%;font-size:clamp(28px,5.5vw,36px);white-space:nowrap}
+  .split .lines{max-width:58%}
+  .split .lines li{font-size:clamp(16px,4vw,20px);line-height:1.15}
   .track{position:relative;right:auto;bottom:auto;width:42%;margin:1vh auto 0}
-  .plan li{font-size:clamp(14px,3.8vw,20px);line-height:1.2;padding:.7vh 0}
+  .plan li{font-size:clamp(14px,3.8vw,20px);line-height:1.2}
   .plan li .k{flex-basis:clamp(66px,18vw,100px)}
   .video-wrap{height:clamp(130px,32vw,190px);aspect-ratio:auto}
   .video-slide .sub{margin-top:1.5vh}
-  .split .video-wrap{position:relative;right:auto;top:auto;width:min(42vw,180px);height:auto;aspect-ratio:600/962;margin:2vh auto 0;transform:none}
-  .family-slide>*:not(.family-photo){max-width:58%}
-  .family-photo{right:7vw;width:31vw;max-height:38vh}
+  .split .video-wrap{position:absolute;right:7vw;top:50%;width:min(30vw,180px);height:auto;aspect-ratio:600/962;margin:0;transform:translateY(-50%)}
+  .family-slide>*:not(.family-gallery){max-width:55%}
+  .family-gallery{right:7vw;width:39vw;gap:1vw}
+  .activities-slide>*:not(.activity-photos){max-width:55%}
+  .activity-photos{right:7vw;width:39vw;gap:1vw}
+  .specialty-slide>*:not(.specialty-photo){max-width:55%}
+  .specialty-slide h2{max-width:55%}
+  .specialty-photo{right:7vw;width:34vw;max-height:35vh}
 }
 @media (prefers-reduced-motion:reduce){
   .slide :is(h1,.sub,.big,.lines li,.agenda li){opacity:1!important;transform:none!important;transition:none!important}
@@ -104,7 +120,7 @@ h2::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;bac
 </head>
 <body>
 <div id="pager">01 / 10</div>
-<div id="hint">&#8592;&#8594; to move &middot; Space for next &middot; F for full screen</div>
+<div id="hint">&#8592;&#8594; / scroll / swipe to move &middot; Space for next &middot; F for full screen</div>
 
 <section class="slide">
   <h1>Huang Yu-Jun</h1>
@@ -144,17 +160,35 @@ h2::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;bac
   <p class="big">My parents and me.</p>
   <p class="big" style="margin-top:3vh">Plus <span class="red"><span data-count="4">4</span> dogs</span> and <span data-count="1">1</span> cat.</p>
   <p class="sub">I have no brothers or sisters.</p>
-  <img class="family-photo" src="20260913_093918.jpg" alt="One of my dogs">
+  <div class="family-gallery" aria-label="Photos of my pets">
+    <img src="cat.jpg" alt="My cat">
+    <img src="20260913_093918.jpg" alt="One of my dogs">
+    <img src="dog1.jpg" alt="Another one of my dogs">
+  </div>
 </section>
 
-<section class="slide">
+<section class="slide activities-slide">
+  <h2>Family Activities</h2>
+  <ul class="lines">
+    <li><span class="k">With our dogs</span>We walk the dogs together.</li>
+    <li><span class="k">At home</span>We watch TV series and movies together.</li>
+  </ul>
+  <div class="activity-photos" aria-label="Walking the dogs">
+    <img src="walkdog1.jpg" alt="Walking one of my dogs">
+    <img src="walkdog2.jpg" alt="Walking my dogs">
+  </div>
+</section>
+
+<section class="slide specialty-slide">
   <h2>Specialty</h2>
   <ul class="lines">
-    <li><span class="k">Websites</span><span class="red">Building web projects from scratch</span></li>
+    <li><span class="k">Websites</span>Building web projects,<br>like my personal blog</li>
+    <li><span class="k">My Blog</span><a href="https://hyjblog.hyjdevelop.com" target="_blank" rel="noopener noreferrer">hyjblog.hyjdevelop.com</a></li>
     <li><span class="k">C++</span>APCS certified</li>
     <li><span class="k">Writing</span>A tech blog with 21 articles</li>
   </ul>
   <p class="sub">I enjoy turning ideas into useful digital projects.</p>
+  <img class="specialty-photo" src="mywebsite.png" alt="Screenshot of my website">
 </section>
 
 <section class="slide split">
@@ -186,7 +220,7 @@ h2::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;bac
   <h2>My Plan in College</h2>
   <ul class="lines plan">
     <li><span class="k">Year 1</span>Build a strong base in Python, C++, databases, and web basics.</li>
-    <li><span class="k">Year 2</span>Study systems analysis, databases, and networks. Ship one complete website or app.</li>
+    <li><span class="k">Year 2</span>Study systems analysis, databases, and networks. Ship more complete website or an app.</li>
     <li><span class="k">Year 3</span>Join a competition or an internship. Prepare for certifications.</li>
     <li><span class="k">Year 4</span><span class="red">Finish a capstone project worth showing.</span> Prepare for a job or graduate school.</li>
   </ul>
@@ -194,10 +228,6 @@ h2::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;bac
 
 <section class="slide">
   <h1>Thank you.</h1>
-  <ul class="lines" style="margin-top:6vh">
-    <li><span class="k">Email</span>charlie960906@gmail.com</li>
-    <li><span class="k">Interests</span>Racing, sports, and web projects</li>
-  </ul>
 </section>
 
 <script>
@@ -247,6 +277,32 @@ h2::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;bac
     if(!slides[i].classList.contains('on')){slides[i].classList.add('on');count(slides[i])}
     syncVideo(slides[i]);
   }
+  var gestureLocked=false;
+  function moveByGesture(direction){
+    if(gestureLocked)return;
+    gestureLocked=true;
+    go(cur+direction);
+    setTimeout(function(){gestureLocked=false},700);
+  }
+  document.addEventListener('wheel',function(e){
+    if(Math.abs(e.deltaY)<20||Math.abs(e.deltaY)<Math.abs(e.deltaX))return;
+    e.preventDefault();
+    moveByGesture(e.deltaY>0?1:-1);
+  },{passive:false});
+  var touchStartX=0,touchStartY=0;
+  document.addEventListener('touchstart',function(e){
+    if(e.touches.length!==1)return;
+    touchStartX=e.touches[0].clientX;
+    touchStartY=e.touches[0].clientY;
+  },{passive:true});
+  document.addEventListener('touchend',function(e){
+    if(e.changedTouches.length!==1)return;
+    var dx=e.changedTouches[0].clientX-touchStartX;
+    var dy=e.changedTouches[0].clientY-touchStartY;
+    if(Math.max(Math.abs(dx),Math.abs(dy))<45)return;
+    if(Math.abs(dy)>Math.abs(dx))moveByGesture(dy<0?1:-1);
+    else moveByGesture(dx<0?1:-1);
+  },{passive:true});
   document.addEventListener('keydown',function(e){
     var k=e.key;
     if(k==='ArrowRight'||k==='ArrowDown'||k===' '||k==='PageDown'){e.preventDefault();go(cur+1)}
