@@ -27,8 +27,8 @@ h2::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;bac
 .slide.on h2::after{transform:scaleX(1)}
 .sub{font-size:clamp(18px,2vw,28px);color:var(--muted);margin-top:3vh;line-height:1.5}
 .lines{list-style:none}
-.lines li{font-size:clamp(22px,3vw,40px);line-height:1.3;padding:1.6vh 0;display:flex;gap:5px;align-items:baseline;overflow-wrap:anywhere}
-.lines .k{flex:0 0 90px;font-size:clamp(14px,1.4vw,20px);color:var(--blue);font-weight:600}
+.lines li{font-size:clamp(22px,3vw,40px);line-height:1.3;padding:1.6vh 0;display:flex;gap:12px;align-items:baseline;overflow-wrap:anywhere}
+.lines .k{flex:0 0 100px;font-size:clamp(14px,1.4vw,20px);color:var(--blue);font-weight:600;white-space:nowrap}
 .red{color:var(--red)}
 .big{font-size:clamp(40px,6.5vw,96px);font-weight:700;letter-spacing:-.02em;line-height:1.1}
 .agenda{list-style:none;counter-reset:a}
@@ -75,8 +75,8 @@ h2::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;bac
   .slide{height:100vh;min-height:100vh;padding:7vh 7vw}
   h1{font-size:clamp(40px,12vw,72px)}
   h2{font-size:clamp(28px,7vw,42px);padding-bottom:1.5vh;margin-bottom:2.5vh}
-  .lines li{font-size:clamp(18px,5.5vw,28px);gap:5px;align-items:flex-start}
-  .lines .k{flex:0 0 84px}
+  .lines li{font-size:clamp(18px,5.5vw,28px);gap:10px;align-items:flex-start}
+  .lines .k{flex-basis:96px}
   .agenda li{font-size:clamp(16px,4.5vw,24px);line-height:1.15;padding:.5vh 0;gap:4vw}
   .sub{font-size:clamp(16px,4.5vw,22px)}
   .split h2{max-width:58%;font-size:clamp(28px,5.5vw,36px);white-space:nowrap}
